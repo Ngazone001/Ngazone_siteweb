@@ -3,9 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ngazone</title>
+    <title>Ngazone – Votre dossier médical numérique</title>
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+    <header>
+        <div class="wrap">
+            <a href="index.html" aria-label="Ngazone – accueil">
+                <img class="logo-full" src="img/logo-full.svg" alt="Ngazone, dossier médical numérique">
+                <img class="logo-icon" src="img/icon.svg" alt="Ngazone">
+            </a>
+            <nav><a href="index.html" class="on">Accueil</a><a href="fonctionnalites.html">Produit</a><a href="produits.html">À propos de nous</a><a href="contact.html">Contact</a><a class="nav-login" href="#">Connexion</a></nav>
+            <div class="actions">
+                <a class="btn btn-dark" href="#">Connexion</a>
+                <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            </div>
+        </div>
+    </header>
+    <main class="solo"><img src="img/iphone.svg" alt="Application Ngazone sur smartphone"></main>
+    <footer>
+        <div class="links"><a href="index.html">Accueil</a><a href="fonctionnalites.html">Produit</a><a href="produits.html">À propos de nous</a><a href="contact.html">Contact</a></div>
+        © 2026 Ngazone – Dossier médical numérique
+    </footer>
 </body>
 </html>

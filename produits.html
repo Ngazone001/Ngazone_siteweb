@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos de nous – Ngazone</title>
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <a href="index.html" aria-label="Ngazone – accueil">
+                <img class="logo-full" src="img/logo-full.svg" alt="Ngazone, dossier médical numérique">
+                <img class="logo-icon" src="img/icon.svg" alt="Ngazone">
+            </a>
+            <nav><a href="index.html">Accueil</a><a href="fonctionnalites.html">Produit</a><a href="produits.html" class="on">À propos de nous</a><a href="contact.html">Contact</a><a class="nav-login" href="#">Connexion</a></nav>
+            <div class="actions">
+                <a class="btn btn-dark" href="#">Connexion</a>
+                <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            </div>
+        </div>
+    </header>
+<main><section class="page-head wrap"><h1>À propos <span>de nous</span></h1><p>Trois solutions complémentaires autour du dossier médical numérique.</p></section><section class="section"><div class="wrap"><div class="grid"><div class="card"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></i><h3>Dossier patient</h3><p>L'espace personnel pour retrouver et partager son historique médical.</p><a class="tag" href="contact.html">En savoir plus →</a></div><div class="card"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg></i><h3>Solution établissement</h3><p>Gestion centralisée des dossiers pour cliniques, hôpitaux et centres de santé.</p><a class="tag" href="contact.html">Demander une démo →</a></div><div class="card"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></i><h3>Pharmacie</h3><p>Accès aux ordonnances et suivi des traitements pour les pharmacies partenaires.</p><a class="tag" href="contact.html">Nous contacter →</a></div></div></div></section></main>
+    <footer>
+        <div class="links"><a href="index.html">Accueil</a><a href="fonctionnalites.html">Produit</a><a href="produits.html">À propos de nous</a><a href="contact.html">Contact</a></div>
+        © 2026 Ngazone – Dossier médical numérique
+    </footer>
+</body>
+</html>
