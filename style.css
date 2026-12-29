@@ -109,3 +109,5 @@
 .legal h3 { margin:24px 0 6px; font-size:17px; font-weight:500; }
 .legal p, .legal ul { color:var(--muted); }
 main:empty { min-height:60vh; }
+.burger[aria-expanded="true"] svg { display:none; }
+.burger[aria-expanded="true"]::after { content:"✕"; font-size:22px; line-height:1; }
