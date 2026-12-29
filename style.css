@@ -111,3 +111,6 @@
 main:empty { min-height:60vh; }
 .burger[aria-expanded="true"] svg { display:none; }
 .burger[aria-expanded="true"]::after { content:"✕"; font-size:22px; line-height:1; }
+/* Footer collé en bas de l’écran sur les pages courtes */
+body { display:flex; flex-direction:column; min-height:100vh; }
+footer { margin-top:auto; }
