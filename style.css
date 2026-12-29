@@ -108,3 +108,4 @@
 .legal h2 { margin:48px 0 8px; font-weight:500; scroll-margin-top:24px; }
 .legal h3 { margin:24px 0 6px; font-size:17px; font-weight:500; }
 .legal p, .legal ul { color:var(--muted); }
+main:empty { min-height:60vh; }
