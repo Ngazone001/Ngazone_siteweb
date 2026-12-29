@@ -83,3 +83,28 @@
 
 .burger { display:none; place-items:center; width:44px; height:44px; border:1px solid #d5daea; border-radius:12px; background:#fff; color:var(--navy); cursor:pointer; }
 .nav-login { display:none; }
+
+.clients { padding:48px 24px; text-align:center; }
+.clients h2 { font-size:clamp(22px,2.6vw,32px); font-weight:500; letter-spacing:-.03em; margin-bottom:32px; }
+.clients ul { list-style:none; padding:0; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:32px 48px; }
+.clients img { display:block; width:160px; height:36px; object-fit:contain; filter:grayscale(1); opacity:.5; }
+
+@media (max-width:860px) {
+    .clients ul { display:grid; grid-template-columns:1fr 1fr; gap:28px 16px; }
+    .clients img { max-width:100%; margin:0 auto; }
+}
+/* Mobile : un logo à la fois, de droite à gauche (2 s chacun, 10 logos) */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference) {
+    .clients ul { grid-template-columns:1fr; overflow:hidden; }
+    .clients li { grid-area:1/1; opacity:0; animation:defile 20s calc(var(--i) * 2s) infinite; }
+}
+@keyframes defile {
+    0% { transform:translateX(100%); opacity:0; }
+    2.5%, 10% { transform:none; opacity:1; }
+    12.5%, 100% { transform:translateX(-100%); opacity:0; }
+}
+
+.legal { max-width:800px; padding-bottom:80px; line-height:1.7; }
+.legal h2 { margin:48px 0 8px; font-weight:500; scroll-margin-top:24px; }
+.legal h3 { margin:24px 0 6px; font-size:17px; font-weight:500; }
+.legal p, .legal ul { color:var(--muted); }
