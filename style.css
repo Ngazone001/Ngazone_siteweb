@@ -114,3 +114,35 @@ main:empty { min-height:60vh; }
 /* Footer collé en bas de l’écran sur les pages courtes */
 body { display:flex; flex-direction:column; min-height:100vh; }
 footer { margin-top:auto; }
+
+/* Équipe (à propos) : proportions de couverture.png (photos 394 de haut, bandeau 1006 x 335) */
+.equipe { padding:32px 16px 48px; text-align:center; }
+.equipe h1 { font-size:clamp(32px,4.4vw,52px); max-width:900px; margin:0 auto; text-align:left; }
+.membres { --h:min(360px,39vw); position:relative; display:flex; justify-content:center; align-items:flex-start; max-width:900px; margin:8px auto 0; }
+.membres::before, .membres figure::before { content:""; position:absolute; left:0; right:0; top:calc(var(--h) * .15); height:calc(var(--h) * .85); background:#01184a; border-radius:48px; }
+.membres figure { flex:0 1 280px; margin:0; min-width:0; }
+.membres figure::before { display:none; }
+.membres img { display:block; margin:0 auto; position:relative; z-index:1; height:var(--h); max-width:100%; object-fit:contain; object-position:bottom; }
+.membres .chef img { z-index:2; }
+.membres figcaption { width:0; min-width:100%; padding:16px 4px 0; }
+.membres strong { display:block; font-size:clamp(14px,1.6vw,19px); font-weight:600; }
+.membres span { color:var(--muted); font-size:15px; }
+@media (max-width:860px) {
+    .membres { --h:300px; justify-content:flex-start; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px; }
+    .membres::before { display:none; }
+    .membres figure { display:block; position:relative; flex:0 0 82%; scroll-snap-align:center; }
+    .membres figure::before { display:block; border-radius:32px; }
+    .equipe { padding-top:24px; }
+}
+/* Glissement au doigt conservé, barre de défilement masquée */
+.membres { scrollbar-width:none; }
+.membres::-webkit-scrollbar { display:none; }
+/* Mobile : nom et grade dans le bandeau */
+@media (max-width:860px) {
+    .membres img { margin:0; }
+    .membres figcaption { position:absolute; z-index:3; top:calc(var(--h) * .15 + 20px); right:16px; width:42%; min-width:0; padding:0; text-align:left; color:#fff; }
+    .membres figcaption span { display:block; color:#c9cfea; }
+}
+
+/* Réserve la place de la barre de défilement : même largeur sur toutes les pages */
+html { scrollbar-gutter:stable; }
