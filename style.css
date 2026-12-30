@@ -150,3 +150,28 @@ footer { margin-top:auto; }
 
 /* Réserve la place de la barre de défilement : même largeur sur toutes les pages */
 html { scrollbar-gutter:stable; }
+
+/* Chiffres clés : bandeau bleu nuit, séparateurs fins */
+.stats { max-width:1040px; width:100%; margin:0 auto; padding:24px 24px 40px; }
+.stats ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:32px 8px; border-radius:32px; background:linear-gradient(120deg,var(--navy),#24397a); text-align:center; }
+.stats li { padding:4px 12px; }
+.stats li + li { border-left:1px solid rgba(255,255,255,.14); }
+.stats strong { display:block; font-size:clamp(28px,3.4vw,40px); font-weight:500; letter-spacing:-.04em; color:#fff; margin-bottom:4px; }
+.stats span { color:#c9cfea; font-size:13px; }
+@media (max-width:860px) {
+    .stats ul { grid-template-columns:1fr 1fr; row-gap:28px; }
+    .stats li:nth-child(3) { border-left:0; }
+}
+
+/* Titre d’accueil : le dernier mot change ; fixe si les animations sont réduites */
+.mots { display:inline-grid; }
+.mots span { grid-area:1/1; opacity:0; }
+.mots span:first-child { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+    .mots span, .mots span:first-child { opacity:0; animation:mot 8s calc(var(--i) * 2s) infinite; }
+}
+@keyframes mot {
+    0% { opacity:0; transform:translateY(.4em); }
+    4%, 23% { opacity:1; transform:none; }
+    27%, 100% { opacity:0; transform:translateY(-.4em); }
+}
