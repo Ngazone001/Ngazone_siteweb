@@ -175,3 +175,6 @@ html { scrollbar-gutter:stable; }
     4%, 23% { opacity:1; transform:none; }
     27%, 100% { opacity:0; transform:translateY(-.4em); }
 }
+
+/* Ordinateur : ligne fine sous la navigation */
+@media (min-width:861px) { header { border-bottom:1px solid #e6eaf5; } }
