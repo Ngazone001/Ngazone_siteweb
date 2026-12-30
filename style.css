@@ -47,7 +47,10 @@
             .logo-icon { display:block; }
             header .wrap { height:72px; }
             .hero .wrap { grid-template-columns:1fr; text-align:center; padding-top:24px; }
-            .hero-img { order:1; }
+            .hero .wrap { gap:0; }
+            .hero-text { display:contents; }
+            .hero-img { margin-bottom:24px; }
+            .hero-img, .hero .cta, .stat { order:1; }
             .hero-img img { max-width:200px; }
             .lead { margin-inline:auto; }
             .cta, .stat { justify-content:center; }
