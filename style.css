@@ -178,3 +178,6 @@ html { scrollbar-gutter:stable; }
 
 /* Ordinateur : ligne fine sous la navigation */
 @media (min-width:861px) { header { border-bottom:1px solid #e6eaf5; } }
+
+/* Mobile : le membre mis en avant apparaît en premier dans le carrousel */
+@media (max-width:860px) { .membres .chef { order:-1; } }
