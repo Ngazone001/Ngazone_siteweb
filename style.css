@@ -181,3 +181,9 @@ html { scrollbar-gutter:stable; }
 
 /* Mobile : le membre mis en avant apparaît en premier dans le carrousel */
 @media (max-width:860px) { .membres .chef { order:-1; } }
+
+/* Mentions : grand logo juste au-dessus du pied de page */
+.marque { flex:1; min-height:60vh; display:flex; justify-content:center; align-items:flex-end; padding:24px 24px 20px; }
+/* translateY compense la marge vide dans le SVG */
+.marque img { width:360px; max-width:100%; transform:translateY(26%); }
+@media (max-width:860px) { .marque img { width:120px; transform:none; } }
