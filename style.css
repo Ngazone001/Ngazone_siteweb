@@ -187,3 +187,82 @@ html { scrollbar-gutter:stable; }
 /* translateY compense la marge vide dans le SVG */
 .marque img { width:360px; max-width:100%; transform:translateY(26%); }
 @media (max-width:860px) { .marque img { width:120px; transform:none; } }
+
+/* Ordinateur : rapproche le membre de droite du CEO, qui reste centré */
+@media (min-width:861px) {
+    .membres .chef + figure { transform:translateX(calc(var(--h) * -.17)); }
+    .membres .chef + figure img { transform:translateX(calc(var(--h) * -.09)); }
+    .membres figure:first-child { transform:translateX(calc(var(--h) * .23)); }
+    .membres figure:first-child img { transform:translateX(calc(var(--h) * .12)); }
+}
+/* Mobile : légende du CTO étroite, pour ne pas croiser son téléphone */
+@media (max-width:860px) { .membres .chef + figure figcaption { width:32%; right:8px; } }
+/* Mobile : la photo suit l’arrondi de la carte en bas à gauche */
+@media (max-width:860px) { .membres img { border-bottom-left-radius:32px; } }
+/* Ordinateur : un mot du nom par ligne */
+@media (min-width:861px) { .membres strong { width:min-content; margin:0 auto; } }
+
+
+/* Annonces : liste datée, la première mise en avant */
+.annonces .wrap { max-width:1040px; display:grid; grid-template-columns:1fr 2.4fr; gap:40px; align-items:start; }
+.annonces ul { list-style:none; padding:0; }
+.annonces li { display:flex; gap:24px; padding:20px 24px; border-bottom:1px solid #e6eaf5; }
+.annonces li:first-child { background:var(--soft); border-bottom:0; border-radius:24px; }
+.annonces time { flex:0 0 56px; text-align:center; color:var(--blue); font-size:13px; font-weight:500; }
+.annonces time strong { display:block; font-size:30px; font-weight:500; line-height:1.1; }
+.annonces h3 { font-size:18px; font-weight:500; margin-bottom:4px; }
+.annonces p { color:var(--muted); font-size:14px; line-height:1.6; }
+@media (max-width:860px) {
+    .annonces .wrap { grid-template-columns:1fr; gap:16px; }
+    .annonces h2 { text-align:center; }
+    .annonces li { gap:16px; padding:16px; }
+}
+
+/* Services */
+.services .wrap { max-width:1040px; }
+.services h2 { text-align:center; margin-bottom:40px; }
+/* Trois colonnes sans cartes, séparées par un filet */
+.services .grid { gap:0; }
+.services .card { background:none; border-radius:0; padding:4px 32px; text-align:center; }
+.services .card + .card { border-left:1px solid #e6eaf5; }
+.services .card i { width:64px; height:64px; margin:0 auto 20px; border-radius:20px; background:var(--soft); color:var(--blue); }
+.services .card i svg { width:32px; height:32px; }
+.services .card h3 { font-size:18px; }
+.services .card p { font-size:14px; max-width:280px; margin:0 auto; }
+/* Mobile : icône à gauche, texte à droite */
+@media (max-width:860px) {
+    .services .card { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-content:start; padding:20px 0; text-align:left; }
+    .services .card + .card { border-left:0; border-top:1px solid #e6eaf5; }
+    .services .card i { grid-row:span 2; width:56px; height:56px; margin:0; border-radius:16px; }
+    .services .card p { max-width:none; margin:0; }
+}
+
+/* Ordinateur : 5 cases, chacune alterne entre 2 logos (façon laravel.com), l'une après l'autre */
+/* shortcut: prévu pour 10 logos ; au-delà, revoir les nth-child et la durée */
+@media (min-width:861px) and (prefers-reduced-motion:no-preference) {
+    .clients ul { display:grid; grid-template-columns:repeat(5,1fr); max-width:1040px; }
+    .clients li { grid-row:1; justify-self:center; opacity:0; animation:change 9s calc(var(--case) * .9s + var(--tour, 0s) - 9s) infinite; }
+    .clients li:nth-child(5n+1) { grid-column:1; --case:0; }
+    .clients li:nth-child(5n+2) { grid-column:2; --case:1; }
+    .clients li:nth-child(5n+3) { grid-column:3; --case:2; }
+    .clients li:nth-child(5n+4) { grid-column:4; --case:3; }
+    .clients li:nth-child(5n+5) { grid-column:5; --case:4; }
+    .clients li:nth-child(n+6) { --tour:4.5s; }
+}
+@keyframes change {
+    0% { opacity:0; transform:translateY(24px); filter:blur(6px); }
+    8%, 50% { opacity:1; transform:none; filter:none; }
+    58%, 100% { opacity:0; transform:translateY(-24px); filter:blur(6px); }
+}
+
+/* Mobile : bouton retour en haut, masqué en haut de page si le navigateur le permet */
+.haut { display:none; }
+@media (max-width:860px) {
+    .haut { display:grid; place-items:center; position:fixed; right:16px; bottom:16px; z-index:10; width:48px; height:48px; border-radius:50%; background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(21,28,73,.25); }
+    footer { padding-bottom:80px; }
+    @supports (animation-timeline:scroll()) {
+        .haut { animation:apparait linear both; animation-timeline:scroll(); animation-range:200px 300px; }
+    }
+}
+@keyframes apparait { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
