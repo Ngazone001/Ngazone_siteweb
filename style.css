@@ -34,7 +34,7 @@
         .features { padding:80px 0; }
         .features h2 { font-size:clamp(28px,3.4vw,44px); font-weight:500; letter-spacing:-.03em; text-align:center; margin-bottom:48px; }
         .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-        .card { background:var(--soft); border-radius:28px; padding:32px; }
+        .card { background:var(--soft); border-radius:24px; padding:32px; }
         .card i { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--blue); color:#fff; font-style:normal; font-size:22px; margin-bottom:20px; }
         .card h3 { font-weight:500; font-size:20px; margin-bottom:8px; }
         .card p { color:var(--muted); font-size:15px; line-height:1.6; }
@@ -70,12 +70,12 @@
         .split ul { list-style:none; padding:0; margin-top:16px; display:grid; gap:10px; color:var(--muted); line-height:1.5; }
         .split li::before { content:"✓ "; color:var(--blue); font-weight:600; }
         .split p { color:var(--muted); line-height:1.6; }
-        .panel { background:var(--soft); border-radius:28px; min-height:260px; display:grid; place-items:center; color:var(--blue); }
+        .panel { background:var(--soft); border-radius:24px; min-height:260px; display:grid; place-items:center; color:var(--blue); }
         .panel svg { width:96px; height:96px; stroke-width:1.5; }
         .card .tag { display:inline-block; margin-top:16px; color:var(--blue); font-weight:500; font-size:14px; }
         .contact { display:grid; grid-template-columns:1fr 1fr; gap:40px; padding-bottom:80px; }
         form { display:grid; gap:14px; }
-        input, select, textarea { font:inherit; padding:14px 16px; border:1px solid #d5daea; border-radius:14px; width:100%; color:var(--navy); }
+        input, select, textarea { font:inherit; padding:14px 16px; border:1px solid #d5daea; border-radius:12px; width:100%; color:var(--navy); }
         input:focus, select:focus, textarea:focus { outline:2px solid var(--blue); border-color:transparent; }
         form button { border:0; cursor:pointer; font-family:inherit; }
         .infos { display:grid; gap:16px; align-content:start; }
@@ -123,7 +123,7 @@ footer { margin-top:auto; }
 .equipe { padding:32px 16px 48px; text-align:center; }
 .equipe h1 { font-size:clamp(32px,4.4vw,52px); max-width:900px; margin:0 auto; text-align:left; }
 .membres { --h:min(360px,39vw); position:relative; display:flex; justify-content:center; align-items:flex-start; max-width:900px; margin:8px auto 0; }
-.membres::before, .membres figure::before { content:""; position:absolute; left:0; right:0; top:calc(var(--h) * .15); height:calc(var(--h) * .85); background:#01184a; border-radius:48px; }
+.membres::before, .membres figure::before { content:""; position:absolute; left:0; right:0; top:calc(var(--h) * .15); height:calc(var(--h) * .85); background:#01184a; border-radius:24px; }
 .membres figure { flex:0 1 280px; margin:0; min-width:0; }
 .membres figure::before { display:none; }
 .membres img { display:block; margin:0 auto; position:relative; z-index:1; height:var(--h); max-width:100%; object-fit:contain; object-position:bottom; }
@@ -135,7 +135,7 @@ footer { margin-top:auto; }
     .membres { --h:300px; justify-content:flex-start; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px; }
     .membres::before { display:none; }
     .membres figure { display:block; position:relative; flex:0 0 82%; scroll-snap-align:center; }
-    .membres figure::before { display:block; border-radius:32px; }
+    .membres figure::before { display:block; border-radius:24px; }
     .equipe { padding-top:24px; }
 }
 /* Glissement au doigt conservé, barre de défilement masquée */
@@ -153,7 +153,7 @@ html { scrollbar-gutter:stable; }
 
 /* Chiffres clés : bandeau bleu nuit, séparateurs fins */
 .stats { max-width:1088px; width:100%; margin:0 auto; padding:40px 24px; }
-.stats ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:32px 8px; border-radius:16px; background:linear-gradient(120deg,var(--navy),#24397a); text-align:center; }
+.stats ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:32px 8px; border-radius:24px; background:linear-gradient(120deg,var(--navy),#24397a); text-align:center; }
 .stats li { padding:4px 12px; }
 .stats li + li { border-left:1px solid rgba(255,255,255,.14); }
 .stats strong { display:block; font-size:clamp(28px,3.4vw,40px); font-weight:500; letter-spacing:-.04em; color:#fff; margin-bottom:4px; }
@@ -198,39 +198,52 @@ html { scrollbar-gutter:stable; }
 /* Mobile : légende du CTO étroite, pour ne pas croiser son téléphone */
 @media (max-width:860px) { .membres .chef + figure figcaption { width:32%; right:8px; } }
 /* Mobile : la photo suit l’arrondi de la carte en bas à gauche */
-@media (max-width:860px) { .membres img { border-bottom-left-radius:32px; } }
+@media (max-width:860px) { .membres img { border-bottom-left-radius:24px; } }
 /* Ordinateur : un mot du nom par ligne */
 @media (min-width:861px) { .membres strong { width:min-content; margin:0 auto; } }
 
 
-/* Annonces : cartes bleu clair, date en pastille */
+/* Annonces : colonnes accolées, grand visuel de hauteur variable puis texte (façon laravel.com) */
 .annonces .wrap { max-width:1088px; }
-.annonces ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.annonces li { background:var(--soft); border-radius:16px; padding:32px; }
-.annonces time { display:inline-flex; align-items:baseline; gap:5px; margin-bottom:20px; padding:6px 14px; border-radius:999px; background:#fff; color:var(--blue); font-size:13px; font-weight:500; }
-.annonces time strong { font-size:16px; font-weight:600; }
-.annonces h3 { font-size:18px; font-weight:500; margin-bottom:8px; }
-.annonces p { color:var(--muted); font-size:14px; line-height:1.6; }
+.annonces ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid #e6eaf5; border-radius:24px; overflow:hidden; }
+.annonces li + li { border-left:1px solid #e6eaf5; }
+.annonces .art { display:block; width:100%; height:300px; }
+.annonces li:nth-child(2) .art { height:370px; }
+.annonces li:nth-child(3) .art { height:240px; }
+.annonces time { display:block; margin:32px 32px 8px; color:var(--blue); font-size:13px; font-weight:500; }
+.annonces time strong { font-weight:600; margin-right:4px; }
+.annonces h3 { font-size:18px; font-weight:500; margin:0 32px 8px; }
+.annonces p { color:var(--muted); font-size:14px; line-height:1.6; margin:0 32px 16px; }
+.plus { display:inline-block; color:var(--blue); font-size:14px; font-weight:500; }
+.plus:hover { text-decoration:underline; }
+.annonces .plus { margin:0 32px 40px; }
 @media (max-width:860px) {
-    .annonces ul { grid-template-columns:1fr; gap:12px; }
-    .annonces li { padding:20px; }
-    .annonces time { margin-bottom:12px; }
+    .annonces ul { grid-template-columns:1fr; }
+    .annonces li + li { border-left:0; border-top:1px solid #e6eaf5; }
+    .annonces li:nth-child(n) .art { height:300px; }
+    .annonces time { margin:24px 24px 8px; }
+    .annonces h3 { margin:0 24px 8px; }
+    .annonces p { margin:0 24px 12px; }
+    .annonces .plus { margin:0 24px 28px; }
 }
 
-/* Services : un rectangle à filets fins, comme les logos clients */
+/* Services : trois colonnes sans cartes, séparées par un filet */
 .services .wrap { max-width:1088px; }
-.services .grid { gap:0; border:1px solid #e6eaf5; border-radius:16px; }
-.services .card { background:none; border-radius:0; padding:32px; }
+.services .grid { gap:0; }
+.services .card { background:none; border-radius:0; padding:4px 32px; text-align:center; }
 .services .card + .card { border-left:1px solid #e6eaf5; }
-.services .card i { width:52px; height:52px; margin-bottom:24px; border-radius:14px; background:var(--navy); color:#fff; }
-.services .card i svg { width:26px; height:26px; }
+.services .card i { width:64px; height:64px; margin:0 auto 20px; border-radius:12px; background:var(--soft); color:var(--blue); }
+.services .card i svg { width:32px; height:32px; }
 .services .card h3 { font-size:18px; }
-.services .card p { font-size:14px; }
+.services .card p { font-size:14px; max-width:280px; margin:0 auto; }
+.services .plus { margin-top:16px; }
+/* Mobile : icône à gauche, texte à droite */
 @media (max-width:860px) {
-    .services .card { display:grid; grid-template-columns:44px 1fr; column-gap:16px; align-content:start; padding:20px; }
+    .services .card { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-content:start; padding:20px 0; text-align:left; }
     .services .card + .card { border-left:0; border-top:1px solid #e6eaf5; }
-    .services .card i { grid-row:span 2; width:44px; height:44px; margin:0; border-radius:12px; }
-    .services .card i svg { width:22px; height:22px; }
+    .services .card i { grid-row:span 3; width:56px; height:56px; margin:0; }
+    .services .card p { max-width:none; margin:0; }
+    .services .plus { margin-top:10px; justify-self:start; }
 }
 
 /* Ordinateur : 5 cases, chacune alterne entre 2 logos (façon laravel.com), l'une après l'autre */
@@ -265,13 +278,13 @@ html { scrollbar-gutter:stable; }
 
 /* Produit (hôpitaux et labos) : rectangles bleu nuit */
 .produit { max-width:1088px; width:100%; margin:0 auto; padding:48px 24px 64px; }
-.produit-fin { background:linear-gradient(120deg,var(--navy),#24397a); color:#fff; border-radius:32px; }
+.produit-fin { background:linear-gradient(120deg,var(--navy),#24397a); color:#fff; border-radius:24px; }
 .produit-fin { text-align:center; padding:48px 24px; }
 .produit h1 { font-size:clamp(24px,3vw,38px); font-weight:500; line-height:1.25; letter-spacing:-.03em; }
 .produit-fin p { color:#c9cfea; line-height:1.6; max-width:520px; margin:12px auto 24px; }
 
 /* Logos clients dans un rectangle à filets fins (façon laravel.com) */
-.clients ul { max-width:1040px; padding:32px 16px; border:1px solid #e6eaf5; border-radius:16px; }
+.clients ul { max-width:1040px; padding:32px 16px; border:1px solid #e6eaf5; border-radius:24px; }
 @media (min-width:861px) and (prefers-reduced-motion:no-preference) {
     .clients ul { gap:0; padding:40px 0; overflow:hidden; background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#e6eaf5 calc(20% - 1px) 20%); }
 }
