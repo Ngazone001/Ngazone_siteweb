@@ -269,3 +269,10 @@ html { scrollbar-gutter:stable; }
 }
 @keyframes apparait { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+
+/* Produit (hôpitaux et labos) : rectangles bleu nuit */
+.produit { max-width:1120px; width:100%; margin:0 auto; padding:48px 24px 64px; }
+.produit-fin { background:linear-gradient(120deg,var(--navy),#24397a); color:#fff; border-radius:32px; }
+.produit-fin { text-align:center; padding:48px 24px; }
+.produit h1 { font-size:clamp(24px,3vw,38px); font-weight:500; line-height:1.25; letter-spacing:-.03em; }
+.produit-fin p { color:#c9cfea; line-height:1.6; max-width:520px; margin:12px auto 24px; }
