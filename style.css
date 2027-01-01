@@ -203,19 +203,22 @@ html { scrollbar-gutter:stable; }
 @media (min-width:861px) { .membres strong { width:min-content; margin:0 auto; } }
 
 
-/* Annonces : liste datée, la première mise en avant */
-.annonces .wrap { max-width:1040px; display:grid; grid-template-columns:1fr 2.4fr; gap:40px; align-items:start; }
-.annonces ul { list-style:none; padding:0; }
-.annonces li { display:flex; gap:24px; padding:20px 24px; border-bottom:1px solid #e6eaf5; }
-.annonces li:first-child { background:var(--soft); border-bottom:0; border-radius:24px; }
-.annonces time { flex:0 0 56px; text-align:center; color:var(--blue); font-size:13px; font-weight:500; }
-.annonces time strong { display:block; font-size:30px; font-weight:500; line-height:1.1; }
-.annonces h3 { font-size:18px; font-weight:500; margin-bottom:4px; }
-.annonces p { color:var(--muted); font-size:14px; line-height:1.6; }
+/* Annonces : même dessin que les services, la date dans la pastille */
+.annonces .wrap { max-width:1040px; }
+.annonces h2 { text-align:center; margin-bottom:40px; }
+.annonces ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); }
+.annonces li { padding:4px 32px; text-align:center; }
+.annonces li + li { border-left:1px solid #e6eaf5; }
+.annonces time { text-align:center; display:flex; flex-direction:column; justify-content:center; width:64px; height:64px; margin:0 auto 20px; border-radius:20px; background:var(--soft); color:var(--blue); font-size:12px; font-weight:500; line-height:1.2; }
+.annonces time strong { font-size:24px; font-weight:500; line-height:1; }
+.annonces h3 { font-size:18px; font-weight:500; margin-bottom:8px; }
+.annonces p { color:var(--muted); font-size:14px; line-height:1.6; max-width:280px; margin:0 auto; }
 @media (max-width:860px) {
-    .annonces .wrap { grid-template-columns:1fr; gap:16px; }
-    .annonces h2 { text-align:center; }
-    .annonces li { gap:16px; padding:16px; }
+    .annonces ul { grid-template-columns:1fr; }
+    .annonces li { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-items:start; padding:20px 0; text-align:left; }
+    .annonces li + li { border-left:0; border-top:1px solid #e6eaf5; }
+    .annonces time { width:56px; height:56px; margin:0; border-radius:16px; }
+    .annonces p { max-width:none; margin:0; }
 }
 
 /* Services */
