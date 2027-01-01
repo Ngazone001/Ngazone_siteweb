@@ -17,7 +17,7 @@
         .btn-line { border:1px solid #d5daea; background:#fff; }
 
         .hero { padding:0 24px; }
-        .hero .wrap { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:40px; max-width:1040px; padding-top:24px; padding-bottom:40px; }
+        .hero .wrap { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:40px; max-width:1088px; padding-top:24px; padding-bottom:40px; }
         .hero-img img { width:100%; max-width:260px; display:block; margin:0 auto; }
         h1 { font-size:clamp(36px,4.6vw,60px); line-height:1.08; letter-spacing:-.04em; font-weight:500; }
         h1 span { color:var(--blue); }
@@ -152,8 +152,8 @@ footer { margin-top:auto; }
 html { scrollbar-gutter:stable; }
 
 /* Chiffres clés : bandeau bleu nuit, séparateurs fins */
-.stats { max-width:1040px; width:100%; margin:0 auto; padding:24px 24px 40px; }
-.stats ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:32px 8px; border-radius:32px; background:linear-gradient(120deg,var(--navy),#24397a); text-align:center; }
+.stats { max-width:1088px; width:100%; margin:0 auto; padding:40px 24px; }
+.stats ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:32px 8px; border-radius:16px; background:linear-gradient(120deg,var(--navy),#24397a); text-align:center; }
 .stats li { padding:4px 12px; }
 .stats li + li { border-left:1px solid rgba(255,255,255,.14); }
 .stats strong { display:block; font-size:clamp(28px,3.4vw,40px); font-weight:500; letter-spacing:-.04em; color:#fff; margin-bottom:4px; }
@@ -203,41 +203,34 @@ html { scrollbar-gutter:stable; }
 @media (min-width:861px) { .membres strong { width:min-content; margin:0 auto; } }
 
 
-/* Annonces : même dessin que les services, la date dans la pastille */
-.annonces .wrap { max-width:1040px; }
-.annonces h2 { text-align:center; margin-bottom:40px; }
-.annonces ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); }
-.annonces li { padding:4px 32px; text-align:center; }
-.annonces li + li { border-left:1px solid #e6eaf5; }
-.annonces time { text-align:center; display:flex; flex-direction:column; justify-content:center; width:64px; height:64px; margin:0 auto 20px; border-radius:20px; background:var(--soft); color:var(--blue); font-size:12px; font-weight:500; line-height:1.2; }
-.annonces time strong { font-size:24px; font-weight:500; line-height:1; }
+/* Annonces : cartes bleu clair, date en pastille */
+.annonces .wrap { max-width:1088px; }
+.annonces ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.annonces li { background:var(--soft); border-radius:16px; padding:32px; }
+.annonces time { display:inline-flex; align-items:baseline; gap:5px; margin-bottom:20px; padding:6px 14px; border-radius:999px; background:#fff; color:var(--blue); font-size:13px; font-weight:500; }
+.annonces time strong { font-size:16px; font-weight:600; }
 .annonces h3 { font-size:18px; font-weight:500; margin-bottom:8px; }
-.annonces p { color:var(--muted); font-size:14px; line-height:1.6; max-width:280px; margin:0 auto; }
+.annonces p { color:var(--muted); font-size:14px; line-height:1.6; }
 @media (max-width:860px) {
-    .annonces ul { grid-template-columns:1fr; }
-    .annonces li { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-items:start; padding:20px 0; text-align:left; }
-    .annonces li + li { border-left:0; border-top:1px solid #e6eaf5; }
-    .annonces time { width:56px; height:56px; margin:0; border-radius:16px; }
-    .annonces p { max-width:none; margin:0; }
+    .annonces ul { grid-template-columns:1fr; gap:12px; }
+    .annonces li { padding:20px; }
+    .annonces time { margin-bottom:12px; }
 }
 
-/* Services */
-.services .wrap { max-width:1040px; }
-.services h2 { text-align:center; margin-bottom:40px; }
-/* Trois colonnes sans cartes, séparées par un filet */
-.services .grid { gap:0; }
-.services .card { background:none; border-radius:0; padding:4px 32px; text-align:center; }
+/* Services : un rectangle à filets fins, comme les logos clients */
+.services .wrap { max-width:1088px; }
+.services .grid { gap:0; border:1px solid #e6eaf5; border-radius:16px; }
+.services .card { background:none; border-radius:0; padding:32px; }
 .services .card + .card { border-left:1px solid #e6eaf5; }
-.services .card i { width:64px; height:64px; margin:0 auto 20px; border-radius:20px; background:var(--soft); color:var(--blue); }
-.services .card i svg { width:32px; height:32px; }
+.services .card i { width:52px; height:52px; margin-bottom:24px; border-radius:14px; background:var(--navy); color:#fff; }
+.services .card i svg { width:26px; height:26px; }
 .services .card h3 { font-size:18px; }
-.services .card p { font-size:14px; max-width:280px; margin:0 auto; }
-/* Mobile : icône à gauche, texte à droite */
+.services .card p { font-size:14px; }
 @media (max-width:860px) {
-    .services .card { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-content:start; padding:20px 0; text-align:left; }
+    .services .card { display:grid; grid-template-columns:44px 1fr; column-gap:16px; align-content:start; padding:20px; }
     .services .card + .card { border-left:0; border-top:1px solid #e6eaf5; }
-    .services .card i { grid-row:span 2; width:56px; height:56px; margin:0; border-radius:16px; }
-    .services .card p { max-width:none; margin:0; }
+    .services .card i { grid-row:span 2; width:44px; height:44px; margin:0; border-radius:12px; }
+    .services .card i svg { width:22px; height:22px; }
 }
 
 /* Ordinateur : 5 cases, chacune alterne entre 2 logos (façon laravel.com), l'une après l'autre */
@@ -271,8 +264,21 @@ html { scrollbar-gutter:stable; }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 
 /* Produit (hôpitaux et labos) : rectangles bleu nuit */
-.produit { max-width:1120px; width:100%; margin:0 auto; padding:48px 24px 64px; }
+.produit { max-width:1088px; width:100%; margin:0 auto; padding:48px 24px 64px; }
 .produit-fin { background:linear-gradient(120deg,var(--navy),#24397a); color:#fff; border-radius:32px; }
 .produit-fin { text-align:center; padding:48px 24px; }
 .produit h1 { font-size:clamp(24px,3vw,38px); font-weight:500; line-height:1.25; letter-spacing:-.03em; }
 .produit-fin p { color:#c9cfea; line-height:1.6; max-width:520px; margin:12px auto 24px; }
+
+/* Logos clients dans un rectangle à filets fins (façon laravel.com) */
+.clients ul { max-width:1040px; padding:32px 16px; border:1px solid #e6eaf5; border-radius:16px; }
+@media (min-width:861px) and (prefers-reduced-motion:no-preference) {
+    .clients ul { gap:0; padding:40px 0; overflow:hidden; background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#e6eaf5 calc(20% - 1px) 20%); }
+}
+
+/* Même largeur (1040px utiles) pour l’en-tête et les blocs, même écart (80px) entre eux */
+header .wrap { max-width:1088px; }
+.services, .annonces { padding:40px 0; }
+.clients { padding:40px 24px 80px; }
+/* compense la marge vide du SVG pour aligner le logo sur les blocs */
+.logo-full { margin-left:-39px; }
